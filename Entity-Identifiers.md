@@ -1,5 +1,7 @@
 # Entity Identifiers
 
+Entity identifiers are essentially pointers that allow you to lookup data.
+
 The only criteria entity identifiers need to meet is that they must be unique.
 
 Meeting this criteria can range from being simple to more complicated than expected.
