@@ -105,12 +105,12 @@ since both key and version are stored at the one index.
 In Luau, numbers are 64-bit floating points. The format for these floats are
 specified in the IEEE-754 standard. Due to how these floats work, they can
 perfectly represent any 53-bit integer with no rounding issues. ECR splits the
-53 bits `[0:19]` for the key and `[20:52]` for the version.
+53 bits `[19:0]` for the key and `[52:20]` for the version.
 
 Extracting the lower 20 bits to get the key is done with a single bitwise `AND`
 operation (`bit32.band(id, mask)`) with a 20-bit bitmask
 (a very fast operation). As the `bit32` library only works with the lower 32
-bits, we cannot access bits `[32:52]` directly. We must instead shift the upper
+bits, we cannot access bits `[52:20]` directly. We must instead shift the upper
 bits down by 20 places via division by a power of 2.
 
 Creating an id and getting the key and version of an id looks like:
