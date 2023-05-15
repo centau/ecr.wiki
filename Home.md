@@ -1,3 +1,1 @@
-Welcome to the ECR wiki!
-
-Here you can find explanations for some of the implementations for ECR.
+Here some of the implementations of ECR are explained in detail for those curious or looking to create their own entity component systems.
