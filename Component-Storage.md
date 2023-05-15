@@ -122,15 +122,17 @@ when querying for multiple component types.
 
 ### Single component query
 
-A query for a single componen type is the best case scenario. To do so, you
-simply iterate over the `entities` and `values` array of a pool which is the
-best possible case.
+A query for a single component type is the best case scenario. To do so, you
+simply iterate over the `entities` and `values` array of a pool as a straight
+array with no cache misses.
 
 ### Multiple component query
 
 Multi component queries, while still fast, become slower the more components
 that are involved in the query. To do so, you pick the smallest pool to iterate
-along its entities, while doing lookups in all other pools to check if the
+along its entities (as an entity must contain every component in the query, we
+know that the smallest pool contains every entity in the query so we iterate
+that to reduce the amount of random checking we must do), while doing lookups in all other pools to check if the
 entity has all other components, skipping that entity if it does not. While this
 does introduce cache misses, it isn't as bad as it sounds because of the very
 fast random-access property of sparse sets.
@@ -149,7 +151,7 @@ issues such as destroyed ids being able to access data for new ids.
 
 This can be prevented by checking the `entities` array to get the version when
 performing a lookup. This however turns a lookup operation from a single array
-index to two array indexes, which increases the chance of cache misses and harms
+index to two array indexes, which increases the chance of cache miss and harms
 performance.
 
 ECR instead stores the id version inside the `map` array as well.
