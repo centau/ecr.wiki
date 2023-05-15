@@ -115,7 +115,7 @@ Refer to [here](entity-identifier.md) for specifics on keys and ids.
 
 In an ECS, each component type has its own pool. Given the properties of a
 sparse set, this makes adding, removing, changing and checking for components
-a very fast operation. We have the best possible random-access and
+very fast operations. We have the best possible random-access and
 sequential-access speeds because of the sparse and dense arrays. However,
 because component pools are independent from each other, this approach suffers
 when querying for multiple component types.
@@ -132,7 +132,8 @@ Multi component queries, while still fast, become slower the more components
 that are involved in the query. To do so, you pick the smallest pool to iterate
 along its entities (as an entity must contain every component in the query, we
 know that the smallest pool contains every entity in the query so we iterate
-that to reduce the amount of random checking we must do), while doing lookups in all other pools to check if the
+that to reduce the amount of random checking we must do), while doing lookups in
+all other pools to check if the
 entity has all other components, skipping that entity if it does not. While this
 does introduce cache misses, it isn't as bad as it sounds because of the very
 fast random-access property of sparse sets.
@@ -140,7 +141,7 @@ fast random-access property of sparse sets.
 This drawback can also be mitigated using a technique called *grouping* which I
 won't get into now.
 
-## Invalid Ids
+## Stale references
 
 This section assumes familiarity with [entity ids](entity-identifier.md).
 
